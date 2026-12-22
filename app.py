@@ -68,23 +68,26 @@ with tab2:
         no_ubah = st.number_input("Nomor baris yang ingin diubah", min_value=1, max_value=len(st.session_state.penjualan), step=1, key="no_ubah")
         item = st.session_state.penjualan[no_ubah - 1]
 
-        nama_ubah = st.text_input("Nama Barang", value=item['nama'], key="nama_ubah")
-        qty_ubah = st.number_input("Qty", min_value=1, step=1, value=item['qty'], key="qty_ubah")
-        harga_ubah = st.number_input("Harga Jual", min_value=1, value=item['harga_jual'], key="harga_ubah")
-        modal_ubah = st.number_input("Modal per Unit", min_value=0, value=item['modal'], key="modal_ubah")
+        with st.form(key="form_ubah"):
+            st.write(f"Data baris {no_ubah}: {item}")
+            nama_ubah = st.text_input("Nama Barang", value=item['nama'])
+            qty_ubah = st.number_input("Qty", min_value=1, step=1, value=item['qty'])
+            harga_ubah = st.number_input("Harga Jual", min_value=1, value=item['harga_jual'])
+            modal_ubah = st.number_input("Modal per Unit", min_value=0, value=item['modal'])
 
-        if st.button("Ubah", key="btn_ubah"):
-            if nama_ubah == "":
-                st.error("Nama barang tidak boleh kosong!")
-            else:
-                st.session_state.penjualan[no_ubah - 1] = {
-                    'nama': nama_ubah,
-                    'qty': qty_ubah,
-                    'harga_jual': harga_ubah,
-                    'modal': modal_ubah
-                }
-                st.success("Data berhasil diubah!")
-                st.rerun()
+            submitted = st.form_submit_button("Ubah")
+            if submitted:
+                if nama_ubah == "":
+                    st.error("Nama barang tidak boleh kosong!")
+                else:
+                    st.session_state.penjualan[no_ubah - 1] = {
+                        'nama': nama_ubah,
+                        'qty': qty_ubah,
+                        'harga_jual': harga_ubah,
+                        'modal': modal_ubah
+                    }
+                    st.success("Data berhasil diubah!")
+                    st.rerun()
     else:
         st.write("Belum ada data untuk diubah")
 
